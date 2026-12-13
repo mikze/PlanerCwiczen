@@ -38,9 +38,22 @@ public class PlannedExercise
 {
     public string Name { get; set; } = "";
     public int Sets { get; set; }
-    /// <summary>Zakres powtórzeń, np. "8-10" lub "5".</summary>
+    /// <summary>Zakres powtórzeń, np. "8-10" lub "5". Używane, gdy Series jest puste.</summary>
     public string Reps { get; set; } = "8-12";
     public decimal? TargetWeightKg { get; set; }
+    public int? RestSeconds { get; set; }
+    public string? Notes { get; set; }
+    /// <summary>
+    /// Opcjonalnie: rozbicie na pojedyncze serie (każda z własnymi parametrami).
+    /// Gdy niepuste, Sets = liczba serii, a Reps/TargetWeightKg/RestSeconds są tylko podsumowaniem.
+    /// </summary>
+    public List<PlannedSet> Series { get; set; } = new();
+}
+
+public class PlannedSet
+{
+    public string Reps { get; set; } = "8-12";
+    public decimal? WeightKg { get; set; }
     public int? RestSeconds { get; set; }
     public string? Notes { get; set; }
 }

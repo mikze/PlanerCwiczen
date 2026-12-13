@@ -35,6 +35,12 @@ app.MapDietEndpoints();
 app.MapProgressEndpoints();
 app.MapTransferEndpoints();
 
+// Zbudowany frontend (wwwroot) serwowany z tego samego portu co API.
+// Nieznane ścieżki poza /api trafiają do index.html (routing po stronie klienta).
+app.UseDefaultFiles();
+app.UseStaticFiles();
+app.MapFallbackToFile("index.html");
+
 app.Logger.LogInformation("Dane przechowywane w: {DataDirectory}", dataDirectory);
 
 app.Run();

@@ -321,7 +321,7 @@ export function DietsPage() {
                   </div>
 
                   <div className="table-wrap">
-                    <table>
+                    <table className="diet-table">
                       <thead>
                         <tr>
                           <th>Produkt</th>

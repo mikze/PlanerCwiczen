@@ -6,7 +6,11 @@ import { UsersPage } from './pages/UsersPage';
 import { WorkoutsPage } from './pages/WorkoutsPage';
 import { DietsPage } from './pages/DietsPage';
 import { ProgressPage } from './pages/ProgressPage';
+import { applyTheme, getSavedTheme } from './theme';
 import './styles.css';
+
+// Motyw ustawiamy przed pierwszym renderem, żeby nie migotało.
+applyTheme(getSavedTheme());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

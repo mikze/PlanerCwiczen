@@ -1,13 +1,73 @@
-:root {
+/* ----- Motywy: data-theme na <html> (light | dark | grey) ----- */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
   --bg: #f4f5f7;
   --card: #ffffff;
+  --input-bg: #ffffff;
   --text: #1d2330;
   --muted: #6b7280;
   --border: #dfe3ea;
   --accent: #2563eb;
   --accent-soft: #e8efff;
+  --on-accent: #ffffff;
+  --hover: #f4f5f7;
   --danger: #dc2626;
   --success: #15803d;
+  --error-bg: #fee2e2;
+  --success-bg: #dcfce7;
+  --row-alt: #f6f7f9;
+  --series-bg: #e8f0ff;
+  --series-accent: #2563eb;
+  --series-line: #bfd3ff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --card: #181b22;
+  --input-bg: #11141a;
+  --text: #e6e8ee;
+  --muted: #9aa3b2;
+  --border: #2c313c;
+  --accent: #60a5fa;
+  --accent-soft: #1e2a44;
+  --on-accent: #0b1220;
+  --hover: #222731;
+  --danger: #f87171;
+  --success: #4ade80;
+  --error-bg: #3b1518;
+  --success-bg: #123524;
+  --row-alt: #1c2029;
+  --series-bg: #1a2a45;
+  --series-accent: #60a5fa;
+  --series-line: #2f4a78;
+}
+
+[data-theme='grey'] {
+  color-scheme: light;
+  --bg: #d9dce1;
+  --card: #e9ebee;
+  --input-bg: #f5f6f8;
+  --text: #2b2f36;
+  --muted: #5d6470;
+  --border: #c3c8d0;
+  --accent: #4a5a78;
+  --accent-soft: #d3d9e4;
+  --on-accent: #ffffff;
+  --hover: #dde1e7;
+  --danger: #b42318;
+  --success: #2f6f3e;
+  --error-bg: #f6d4d1;
+  --success-bg: #d5ebd9;
+  --row-alt: #d3d7de;
+  --series-bg: #cdd6e4;
+  --series-accent: #33415c;
+  --series-line: #aab6c9;
+}
+
+:root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -77,7 +137,7 @@ h2 {
 }
 
 .page {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 24px;
   display: flex;
@@ -122,7 +182,7 @@ h2 {
 
 .split {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -182,8 +242,11 @@ h2 {
 .plan-list button {
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  white-space: normal;
+  overflow-wrap: anywhere;
   text-align: left;
   background: transparent;
   border-color: transparent;
@@ -211,7 +274,7 @@ textarea {
   padding: 7px 9px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--input-bg);
   color: var(--text);
   width: 100%;
   min-width: 0;
@@ -248,7 +311,7 @@ button,
   padding: 7px 12px;
   border-radius: 6px;
   border: 1px solid var(--border);
-  background: #fff;
+  background: var(--card);
   color: var(--text);
   cursor: pointer;
   text-decoration: none;
@@ -259,6 +322,7 @@ button:hover:not(:disabled),
 .btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+  background: var(--hover);
 }
 
 button:disabled,
@@ -270,11 +334,11 @@ button:disabled,
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 button.primary:hover:not(:disabled) {
-  color: #fff;
+  color: var(--on-accent);
   filter: brightness(1.08);
 }
 
@@ -345,7 +409,7 @@ button.small,
 .segmented button.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .day {
@@ -433,13 +497,25 @@ td input {
 }
 
 .error {
-  background: #fee2e2;
+  background: var(--error-bg);
   color: var(--danger);
 }
 
 .success {
-  background: #dcfce7;
+  background: var(--success-bg);
   color: var(--success);
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.theme-switcher select {
+  width: auto;
 }
 
 .muted {
@@ -448,4 +524,87 @@ td input {
 
 .small {
   font-size: 0.85rem;
+}
+
+/* Wiersze ćwiczeń: pasy, podświetlenie i rozbicie na serie */
+.plan-table tbody tr.ex-row.alt td {
+  background: var(--row-alt);
+}
+
+.plan-table tbody tr.ex-row:hover td {
+  background: var(--hover);
+}
+
+.plan-table tbody tr.split-row td {
+  border-bottom: none;
+  background: var(--series-bg);
+  font-weight: 600;
+}
+
+.plan-table tbody tr.split-row > td:first-child {
+  box-shadow: inset 4px 0 0 var(--series-accent);
+}
+
+.series-row td {
+  padding: 0 8px 12px 16px;
+  background: var(--series-bg);
+  border-bottom: 2px solid var(--series-line);
+  box-shadow: inset 4px 0 0 var(--series-accent);
+}
+
+.series-table {
+  border: 1px solid var(--series-line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.series-table th {
+  color: var(--series-accent);
+  padding-top: 8px;
+}
+
+.series-table tbody tr + tr td {
+  border-top: 1px solid var(--series-line);
+}
+
+.series-table th {
+  font-size: 0.8rem;
+}
+
+.series-table td {
+  border-bottom: none;
+  padding: 3px 6px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Tabele planów i diet: szersze pola na nazwy i uwagi */
+.plan-table > tbody > tr > td:first-child > input,
+.diet-table > tbody > tr > td:first-child > input {
+  min-width: 220px;
+}
+
+.plan-table > tbody > tr > td:nth-child(6) > input {
+  min-width: 200px;
+}
+
+.plan-table > tbody > tr > td:nth-child(3) > input,
+.plan-table > tbody > tr > td:nth-child(4) > input {
+  min-width: 90px;
+}
+
+.series-table input {
+  min-width: 70px;
+}
+
+.series-table input:not(.narrow-input) {
+  min-width: 160px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.45;
 }

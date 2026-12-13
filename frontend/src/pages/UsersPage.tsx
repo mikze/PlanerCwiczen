@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useLoad } from '../hooks';
+import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { errorMessage, formatDate } from '../utils';
 
 export function UsersPage() {
@@ -26,7 +27,10 @@ export function UsersPage() {
 
   return (
     <div className="page narrow">
-      <h1>Planer ćwiczeń</h1>
+      <div className="row between">
+        <h1>Planer ćwiczeń</h1>
+        <ThemeSwitcher />
+      </div>
       <p className="muted">Wybierz użytkownika albo dodaj nowego.</p>
 
       {error && <div className="error">{error}</div>}

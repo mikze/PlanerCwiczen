@@ -8,6 +8,13 @@ export interface AppUser {
 
 // ----- Plan treningowy -----
 
+export interface PlannedSet {
+  reps: string;
+  weightKg: number | null;
+  restSeconds: number | null;
+  notes: string | null;
+}
+
 export interface PlannedExercise {
   name: string;
   sets: number;
@@ -15,6 +22,8 @@ export interface PlannedExercise {
   targetWeightKg: number | null;
   restSeconds: number | null;
   notes: string | null;
+  /** Pusta lista = ćwiczenie bez rozbicia na serie. */
+  series: PlannedSet[];
 }
 
 export interface WorkoutDay {

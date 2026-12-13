@@ -8,6 +8,25 @@ public static class Validation
     public static List<string> ValidateUserName(string? name) =>
         string.IsNullOrWhiteSpace(name) ? new() { "Nazwa użytkownika jest wymagana." } : new();
 
+    /// <summary>
+    /// Ujednolica plan przed zapisem: gdy ćwiczenie ma serie, liczba serii i podsumowanie
+    /// powtórzeń/ciężaru są wyliczane z listy Series.
+    /// </summary>
+    public static void NormalizeWorkoutPlan(WorkoutPlan plan)
+    {
+        foreach (var ex in plan.Days.SelectMany(d => d.Exercises))
+        {
+            ex.Series ??= new List<PlannedSet>();
+            if (ex.Series.Count == 0) continue;
+
+            ex.Sets = ex.Series.Count;
+            ex.Reps = string.Join(", ", ex.Series.Select(s => s.Reps).Distinct());
+            var weights = ex.Series.Where(s => s.WeightKg.HasValue).Select(s => s.WeightKg!.Value).ToList();
+            ex.TargetWeightKg = weights.Count == 0 ? null : weights.Max();
+            ex.RestSeconds = ex.Series.Select(s => s.RestSeconds).FirstOrDefault(r => r.HasValue);
+        }
+    }
+
     public static List<string> ValidateWorkoutPlan(WorkoutPlan plan)
     {
         var errors = new List<string>();
@@ -21,6 +40,11 @@ public static class Validation
                 if (ex.Sets < 0) errors.Add($"Liczba serii dla '{ex.Name}' nie może być ujemna.");
                 if (ex.TargetWeightKg < 0) errors.Add($"Ciężar dla '{ex.Name}' nie może być ujemny.");
                 if (ex.RestSeconds < 0) errors.Add($"Przerwa dla '{ex.Name}' nie może być ujemna.");
+                foreach (var s in ex.Series)
+                {
+                    if (s.WeightKg < 0) errors.Add($"Ciężar w serii '{ex.Name}' nie może być ujemny.");
+                    if (s.RestSeconds < 0) errors.Add($"Przerwa w serii '{ex.Name}' nie może być ujemna.");
+                }
             }
         }
         return errors;

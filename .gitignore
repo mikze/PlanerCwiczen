@@ -15,3 +15,6 @@ data/
 .idea/
 *.user
 .DS_Store
+
+# Frontend skopiowany do backendu przy wdrożeniu (wynik builda)
+backend/**/wwwroot/

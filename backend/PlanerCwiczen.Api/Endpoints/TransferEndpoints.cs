@@ -51,6 +51,7 @@ public static class TransferEndpoints
             }
 
             var errors = new List<string>();
+            incoming.WorkoutPlans.ForEach(Validation.NormalizeWorkoutPlan);
             incoming.WorkoutPlans.ForEach(p => errors.AddRange(Validation.ValidateWorkoutPlan(p)));
             incoming.DietPlans.ForEach(p => errors.AddRange(Validation.ValidateDietPlan(p)));
             incoming.Progress.ForEach(p => errors.AddRange(Validation.ValidateProgressEntry(p)));

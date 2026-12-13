@@ -26,6 +26,7 @@ public static class WorkoutEndpoints
 
         group.MapPost("/", async (Guid userId, WorkoutPlan plan, DataStore store) =>
         {
+            Validation.NormalizeWorkoutPlan(plan);
             var errors = Validation.ValidateWorkoutPlan(plan);
             if (errors.Count > 0) return Common.Errors(errors);
 
@@ -43,6 +44,7 @@ public static class WorkoutEndpoints
 
         group.MapPut("/{planId:guid}", async (Guid userId, Guid planId, WorkoutPlan plan, DataStore store) =>
         {
+            Validation.NormalizeWorkoutPlan(plan);
             var errors = Validation.ValidateWorkoutPlan(plan);
             if (errors.Count > 0) return Common.Errors(errors);
 

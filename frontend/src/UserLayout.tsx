@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useParams } from 'react-router-dom';
 import { api, exportUrl } from './api';
 import { ImportButton } from './components/ImportButton';
 import { useLoad, type UserContext } from './hooks';
+import { ThemeSwitcher } from './components/ThemeSwitcher';
 
 /** Wspólna ramka dla podstron jednego użytkownika: nagłówek, zakładki, kopia danych. */
 export function UserLayout() {
@@ -29,7 +30,10 @@ export function UserLayout() {
         <Link to="/" className="brand">
           Planer ćwiczeń
         </Link>
-        <span className="user-name">{user?.name ?? '…'}</span>
+        <div className="row">
+          <span className="user-name">{user?.name ?? '…'}</span>
+          <ThemeSwitcher />
+        </div>
       </header>
 
       <nav className="tabs">
