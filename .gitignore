@@ -1,0 +1,17 @@
+# .NET
+backend/**/bin/
+backend/**/obj/
+backend/**/.vs/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Dane użytkowników (JSON) – prywatne, nie commitujemy
+data/
+
+# Edytory / system
+.vscode/
+.idea/
+*.user
+.DS_Store
